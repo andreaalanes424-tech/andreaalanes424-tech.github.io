@@ -1,0 +1,301 @@
+/* --- ESTILOS GENERALES Y ANIMACIONES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #779aeb 0%, #1e293b 50%, #0f172a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 20px;
+    position: relative;
+}
+
+/* --- GLOBOS DE FONDO FLOTANTES --- */
+.decoraciones {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.globo {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 75px;
+    border-radius: 50%;
+    opacity: 0.75;
+    animation: flotarGlobo linear infinite;
+}
+
+.globo::after {
+    content: "🎈";
+    font-size: 100px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.g1 { left: 10%; animation-duration: 5s;  animation-delay: 0s; }
+.g2 { left: 25%; animation-duration: 6.5s; animation-delay: 1.5s; }
+.g3 { left: 75%; animation-duration: 4.5s; animation-delay: 0.5s; }
+.g4 { left: 90%; animation-duration: 5.5s; animation-delay: 2.2s; }
+
+@keyframes flotarGlobo {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.85; } 
+    90% { opacity: 0.85; }
+    100% { transform: translateY(-130vh) rotate(15deg); opacity: 0; }
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.tarjeta-cumple {
+    background: rgba(119, 185, 239, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(119, 185, 239, 0.1);
+    border-radius: 24px;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(119, 185, 239, 0.1);
+    z-index: 10;
+    transform: translateY(20px);
+    animation: entradaTarjeta 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes entradaTarjeta {
+    to { transform: translateY(0); }
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: #f8fafc;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.icono-principal {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: rebotar 2s infinite;
+}
+
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+/* --- CONTEXTO DEL SOBRE --- */
+.sobre-contenedor {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin: 40px auto 80px auto; /* Aumentado de 60px a 80px para dar más espacio abajo */
+    cursor: pointer;
+    perspective: 1200px;
+}
+
+.sobre {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #d4af37;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(107, 230, 241, 0.4);
+    z-index: 4; 
+    transition: transform 0.5s ease;
+}
+
+.sobre.abierto {
+    overflow: visible; 
+}
+
+/* Solapa del sobre */
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #e5c158; 
+    transform-origin: top;
+    transition: transform 0.4s ease 0.1s, z-index 0.2s ease 0.1s;
+    z-index: 6; 
+}
+
+/* Cuerpo frontal del sobre */
+.frente {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid #d4af37;
+    border-right: 140px solid #d4af37;
+    border-bottom: 95px solid #c5a028;
+    border-radius: 0 0 12px 12px;
+    z-index: 5; 
+}
+
+/* --- ENVOLTORIO DE LA CARTA --- */
+.carta-wrapper {
+    position: absolute;
+    top: 25px;
+    left: 15px;
+    width: 250px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.2s, opacity 0.5s ease 0.2s;
+}
+
+/* Cuerpo general de la carta */
+.carta-cuerpo {
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Configuración base de cada pliegue de papel */
+.pliegue {
+    padding: 15px;
+    color: #1e293b;
+    font-size: 0.95rem;
+    text-align: justify;
+    background-color: #ffffff;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.5s ease, 
+                max-height 0.6s ease,
+                padding 0.6s ease;
+}
+
+.pliegue p {
+    line-height: 1.4;
+}
+
+/* ESTADO INICIAL (DOBLADO): Escondidos y compactados para que no se encima el texto */
+.pliegue-superior {
+    transform-origin: bottom;
+    transform: scaleY(0); /* Aplastado verticalmente */
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.pliegue-medio {
+    /* El centro se queda visible como base de la carta dentro del sobre */
+    border-bottom: 1px dashed rgba(0,0,0,0.06);
+    border-top: 1px dashed rgba(0,0,0,0.06);
+}
+
+.pliegue-inferior {
+    transform-origin: top;
+    transform: scaleY(0); /* Aplastado verticalmente */
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.carta-cuerpo .firma {
+    text-align: right;
+    font-weight: bold;
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+/* --- ANIMACIÓN SECUENCIAL CON CALMA AL HACER CLICK --- */
+
+/* 1. Se abre la solapa */
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 1; 
+}
+
+/* 2. El cuerpo sube saliendo del sobre */
+.carta-wrapper.desplegada {
+    transform: translateY(-160px); 
+    opacity: 1; 
+    z-index: 7; 
+}
+
+/* 3. El pliegue de arriba se desdobla con calma tras subir la carta */
+.carta-wrapper.desplegada .pliegue-superior {
+    transform: scaleY(1);
+    opacity: 1;
+    max-height: 150px; /* Recupera su espacio real */
+    padding-top: 15px;
+    padding-bottom: 15px;
+    transition-delay: 0.9s; /* Espera a que termine de subir */
+}
+
+/* 4. El pliegue de abajo se cae al final de todo de forma natural */
+.carta-wrapper.desplegada .pliegue-inferior {
+    transform: scaleY(1);
+    opacity: 1;
+    max-height: 100px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    transition-delay: 1.4s; /* El toque final con total calma */
+}
+
+/* Instrucción fija */
+.instruccion {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    animation: parpadeo 1.5s infinite alternate;
+    position: absolute;
+    bottom: -60px; /* Cambiado de -40px a -60px para bajar notablemente el texto del sobre */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    z-index: 1; 
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes parpadeo {
+    from { opacity: 0.4; }
+    to { opacity: 0.9; }
+}
+
+footer {
+    margin-top: 60px;
+    font-size: 1.3rem;
+    color: #ffffff;
+    z-index: 10;
+    position: relative;
+}

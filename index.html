@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, Papá!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="decoraciones">
+        <div class="globo g1"></div>
+        <div class="globo g2"></div>
+        <div class="globo g3"></div>
+        <div class="globo g4"></div>
+    </div>
+
+    <main class="tarjeta-cumple">
+        <div class="icono-principal">🎂🎉</div>
+        <h1>¡Feliz Cumpleaños!</h1>
+        <p class="subtitulo">Para el mejor Papá del Universo ❤️</p>
+        
+        <div class="sobre-contenedor" onclick="abrirSobre()">
+            <div class="sobre" id="sobre-postal">
+                <div class="solapa"></div>
+                <div class="frente"></div>
+                
+                <div class="carta-wrapper" id="carta-contenido">
+                    <article class="carta-cuerpo">
+                        <div class="pliegue pliegue-superior">
+                            <p>Querido papá,</p>
+                            <p>En este día tan alegre quiero agradecerte por cada risa compartida, tus sabios consejos y tu apoyo incondicional.</p>
+                        </div>
+                        <div class="pliegue pliegue-medio">
+                            <p>Eres mi gran ejemplo a seguir y mi mayor orgullo. ¡Que la vida te llene siempre de salud, paz y muchísima felicidad!</p>
+                        </div>
+                        <div class="pliegue pliegue-inferior">
+                            <p class="firma">Con todo nuestro amor, tus hijas ✨</p>
+                        </div>
+                    </article>
+                </div>
+                
+            </div>
+            <p class="instruccion">📩 ¡Presiona el sobre para leer la carta!</p>
+        </div>
+
+    </main>
+
+    <footer>Hecho con todo nuestro corazón ✨</footer>
+
+    <script>
+        function abrirSobre() {
+            const sobre = document.getElementById('sobre-postal');
+            const carta = document.getElementById('carta-contenido');
+            
+            sobre.classList.toggle('abierto');
+            carta.classList.toggle('desplegada');
+        }
+    </script>
+</body>
+</html>
